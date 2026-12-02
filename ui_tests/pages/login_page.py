@@ -37,3 +37,4 @@ class LoginPage(BasePage):
         with allure.step("Нажать Login"):
             self.click(self.LOGIN_BUTTON)
 
+

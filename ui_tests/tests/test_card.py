@@ -144,3 +144,4 @@ class TestSauceDemoUI:
 
         expect(shop_page.page).to_have_url(re.compile(r"https://www\.saucedemo\.com/?$"))
 
+

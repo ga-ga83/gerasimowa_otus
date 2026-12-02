@@ -12,3 +12,4 @@ class Config:
         "username": "wrong_user",
         "password": "wrong_password"
     }
+

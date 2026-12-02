@@ -13,3 +13,4 @@ def login_page(page):
 @pytest.fixture()
 def shop_page(page):
     return ShopPage(page)
+

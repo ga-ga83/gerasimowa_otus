@@ -58,3 +58,4 @@ class ApiEndpoints:
         with allure.step("POST /Authors"):
             return client.post(f"{BASE_URL}{ApiEndpoints.AUTHORS}", json=data)
 
+

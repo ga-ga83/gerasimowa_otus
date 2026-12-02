@@ -94,3 +94,4 @@ class TestUsersAPI:
         for field in USER_FIELDS:
             assert field in users[0], f"Field {field} missing in response"
 
+

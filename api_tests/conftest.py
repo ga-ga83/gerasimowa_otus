@@ -12,3 +12,4 @@ def api_client():
 def pytest_addoption(parser):
     parser.addoption("--api-base-url", action="store", default=Config.API_BASE_URL)
 
+
