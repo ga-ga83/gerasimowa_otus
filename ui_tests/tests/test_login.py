@@ -45,3 +45,4 @@ class TestLogin:
         login_page.click_login()
 
         assert EXPECTED_ERROR_MSG_EMPTY in login_page.get_error_message()
+

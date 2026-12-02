@@ -118,3 +118,4 @@ class TestAuthorsAPI:
 
         allure.attach(str(created_ids), name="Created IDs",
                       attachment_type=allure.attachment_type.JSON)
+
