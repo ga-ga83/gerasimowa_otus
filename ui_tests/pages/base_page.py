@@ -59,3 +59,5 @@ class BasePage:
         except PlaywrightTimeoutError:
             return []
         return locator.all()
+
+
