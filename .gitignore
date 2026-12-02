@@ -1,0 +1,6 @@
+.idea/
+__pycache__/
+allure-results/
+.venv/
+.venv-jenkins/
+.pytest_cache/
