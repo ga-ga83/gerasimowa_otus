@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        // Python здесь не через tools — ставим в venv внутри контейнера/агента
-    }
-
     environment {
         ALLURE_RESULTS = 'allure-results'
     }
