@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    environment {
-        ALLURE_RESULTS = 'allure-results'
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -12,24 +8,15 @@ pipeline {
             }
         }
 
-        stage('Setup Python') {
-            steps {
-                sh '''
-                    python3 -m venv venv
-                    . venv/bin/activate
-                    pip install --upgrade pip
-                    pip install -r requirements.txt
-                    playwright install chromium --with-deps
-                '''
-            }
-        }
-
         stage('Run Tests') {
             steps {
-                sh '''
-                    . venv/bin/activate
-                    pytest tests/ -v --alluredir=allure-results || true
-                '''
+                script {
+                    docker.image('mcr.microsoft.com/playwright/python:v1.49.0-jammy')
+                        .inside('-u root') {
+                            sh 'pip install -r requirements.txt'
+                            sh 'pytest tests/ -v --alluredir=allure-results || true'
+                        }
+                }
             }
         }
     }
@@ -40,7 +27,6 @@ pipeline {
                 results: [[path: 'allure-results']],
                 reportBuildPolicy: 'ALWAYS'
             ])
-            archiveArtifacts artifacts: 'allure-results/**', allowEmptyArchive: true
         }
     }
 }
