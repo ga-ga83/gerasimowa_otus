@@ -9,18 +9,19 @@ pipeline {
         }
 
         stage('Run Tests') {
-    steps {
-        script {
-            docker.image('mcr.microsoft.com/playwright/python:v1.49.0-jammy')
-                .inside('-u root') {
-                    sh 'rm -rf allure-results && mkdir -p allure-results'
-                    sh 'pip install -r requirements.txt'
-                    sh 'pytest api_tests ui_tests -v --alluredir=allure-results || true'
-                    sh 'chown -R 1000:1000 allure-results .pytest_cache'
+            steps {
+                script {
+                    docker.image('mcr.microsoft.com/playwright/python:v1.49.0-jammy')
+                        .inside('-u root') {
+                            sh 'rm -rf allure-results && mkdir -p allure-results'
+                            sh 'pip install -r requirements.txt'
+                            sh 'pytest api_tests ui_tests -v --alluredir=allure-results || true'
+                            sh 'chown -R 1000:1000 allure-results .pytest_cache'
+                        }
                 }
+            }
         }
     }
-}
 
     post {
         always {
