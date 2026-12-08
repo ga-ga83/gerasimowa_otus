@@ -60,4 +60,3 @@ class BasePage:
             return []
         return locator.all()
 
-

@@ -93,4 +93,3 @@ class ShopPage(BasePage):
     def get_item_titles(self) -> list[str]:
         return self.page.locator(self.ITEM_TITLES).all_inner_texts()
 
-
