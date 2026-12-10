@@ -19,6 +19,7 @@ pipeline {
         sh 'pip show playwright | head -2'
         sh 'rm -rf allure-results && mkdir -p allure-results'
         sh 'pip install -r requirements.txt'
+        sh 'playwright install chromium'
         sh 'pytest api_tests ui_tests -v --alluredir=allure-results || true'
         sh 'chown -R 1000:1000 allure-results .pytest_cache'
     }
