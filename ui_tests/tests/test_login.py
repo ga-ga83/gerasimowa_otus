@@ -7,7 +7,8 @@ VALID_CREDENTIALS = {"username": "standard_user", "password": "secret_sauce"}
 INVALID_USERNAME = "wrong_user"
 INVALID_PASSWORD = "wrong_password"
 
-EXPECTED_ERROR_MSG = "Epic sadface: Username and password do not match any user in this service"
+EXPECTED_ERROR_MSG = ("Epic sadface: Username and password "
+                      "do not match any user in this service")
 EXPECTED_ERROR_MSG_EMPTY = "Epic sadface: Username is required"
 
 
@@ -22,7 +23,8 @@ class TestLogin:
     )
     def test_successful_login(self, login_page: LoginPage):
         login_page.navigate_to("https://www.saucedemo.com/")
-        login_page.login(VALID_CREDENTIALS["username"], VALID_CREDENTIALS["password"])
+        login_page.login(VALID_CREDENTIALS["username"],
+                         VALID_CREDENTIALS["password"])
 
         with allure.step("Проверить, что пользователь на странице инвентаря"):
             assert "/inventory.html" in login_page.page.url
@@ -45,4 +47,3 @@ class TestLogin:
         login_page.click_login()
 
         assert EXPECTED_ERROR_MSG_EMPTY in login_page.get_error_message()
-

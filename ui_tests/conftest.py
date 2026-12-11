@@ -1,6 +1,5 @@
-#фикстуры браузера
+# фикстуры браузера
 import pytest
-from playwright.sync_api import Page
 from ui_tests.pages.login_page import LoginPage
 from ui_tests.pages.shop_page import ShopPage
 

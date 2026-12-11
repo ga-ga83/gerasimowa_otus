@@ -1,5 +1,4 @@
 from allure import step as allure_step
-
 from ui_tests.pages.base_page import BasePage
 
 
@@ -88,8 +87,8 @@ class ShopPage(BasePage):
                 if buttons.count() == 0:
                     return
                 buttons.first.click()
-            raise AssertionError("Корзина не опустела — возможно, локатор Remove матчит лишнее")
+            raise AssertionError("Корзина не опустела — возможно, "
+                                 "локатор Remove матчит лишнее")
 
     def get_item_titles(self) -> list[str]:
         return self.page.locator(self.ITEM_TITLES).all_inner_texts()
-

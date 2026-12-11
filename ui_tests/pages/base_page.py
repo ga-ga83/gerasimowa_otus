@@ -4,7 +4,6 @@ import allure
 from playwright.sync_api import Page, Locator, expect
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
-
 DEFAULT_TIMEOUT = 10_000  # миллисекунды
 
 
@@ -59,4 +58,3 @@ class BasePage:
         except PlaywrightTimeoutError:
             return []
         return locator.all()
-

@@ -3,6 +3,7 @@ import pytest
 import allure
 import os
 
+
 # фиксируем размер окна (по умолчанию у плагина 1280x720)
 @pytest.fixture(scope="session")
 def browser_context_args():
@@ -30,4 +31,3 @@ def pytest_runtest_makereport(item, call):
                     )
         except Exception as e:
             print(f"Failed to capture screenshot: {e}")
-

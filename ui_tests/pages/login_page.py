@@ -4,7 +4,6 @@ import allure
 
 
 class LoginPage(BasePage):
-
     USERNAME_FIELD = "#user-name"
     PASSWORD_FIELD = "#password"
     LOGIN_BUTTON = "#login-button"
@@ -36,4 +35,3 @@ class LoginPage(BasePage):
     def click_login(self):
         with allure.step("Нажать Login"):
             self.click(self.LOGIN_BUTTON)
-
