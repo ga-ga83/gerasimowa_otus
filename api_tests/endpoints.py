@@ -36,7 +36,7 @@ class ApiEndpoints:
         with allure.step(f"DELETE /Users/{user_id}"):
             return client.delete(f"{BASE_URL}{ApiEndpoints.USERS}/{user_id}")
 
-    # ---------- Books (бывшие items) ----------
+    # ---------- Books ----------
     @staticmethod
     def get_all_books(client):
         with allure.step("GET /Books"):
@@ -47,7 +47,7 @@ class ApiEndpoints:
         with allure.step("POST /Books"):
             return client.post(f"{BASE_URL}{ApiEndpoints.BOOKS}", json=data)
 
-    # ---------- Authors (бывшие comments) ----------
+    # ---------- Authors ----------
     @staticmethod
     def get_all_authors(client):
         with allure.step("GET /Authors"):
@@ -57,4 +57,3 @@ class ApiEndpoints:
     def create_author(client, data):
         with allure.step("POST /Authors"):
             return client.post(f"{BASE_URL}{ApiEndpoints.AUTHORS}", json=data)
-

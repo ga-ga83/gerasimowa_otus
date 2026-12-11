@@ -75,8 +75,6 @@ class TestUsersAPI:
         assert delete_resp.status_code == 200
 
         get_resp = ApiEndpoints.get_user_by_id(api_client, user_id)
-        # FakeRestAPI — мок, удаление может не сохраняться между запросами.
-        # Если тут упадёт — уберите проверку 404 или смягчите до [200, 404]
         assert get_resp.status_code in [200, 404]
 
     @allure.severity(allure.severity_level.MINOR)
@@ -93,4 +91,3 @@ class TestUsersAPI:
         assert users, "Список пользователей пуст"
         for field in USER_FIELDS:
             assert field in users[0], f"Field {field} missing in response"
-

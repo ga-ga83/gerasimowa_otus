@@ -1,4 +1,4 @@
-#конфигурация (URL)
+# конфигурация (URL)
 class Config:
     UI_BASE_URL = "https://www.saucedemo.com/"
     API_BASE_URL = "https://fakerestapi.azurewebsites.net/api/v1/"

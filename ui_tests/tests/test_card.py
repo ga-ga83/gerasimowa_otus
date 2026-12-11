@@ -1,5 +1,4 @@
 import re
-
 import allure
 from allure import severity_level
 from faker import Faker
@@ -143,4 +142,3 @@ class TestSauceDemoUI:
         shop_page.click("#logout_sidebar_link")
 
         expect(shop_page.page).to_have_url(re.compile(r"https://www\.saucedemo\.com/?$"))
-
